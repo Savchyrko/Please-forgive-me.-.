@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Извини меня</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 20px;
+        background: black;
+        color: hotpink;
+        font-family: Arial;
+        text-align: center;
+        overflow-x: hidden;
+    }
+
+    /* ⭐ ЗВЁЗДЫ */
+    .stars {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        z-index: 0;
+    }
+
+    .star {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: white;
+        opacity: 0.8;
+        animation: twinkle 2s infinite alternate;
+    }
+
+    @keyframes twinkle {
+        from { opacity: 0.2; }
+        to { opacity: 1; }
+    }
+
+    .content {
+        position: relative;
+        z-index: 2;
+    }
+
+    h1 {
+        color: deeppink;
+    }
+
+    button {
+        background: linear-gradient(45deg, hotpink, deeppink);
+        color: black;
+        border: none;
+        padding: 14px 25px;
+        font-size: 18px;
+        border-radius: 15px;
+        margin: 20px;
+        box-shadow: 0 0 15px deeppink;
+    }
+
+    #container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        background: rgba(20, 0, 20, 0.85);
+        border: 2px solid hotpink;
+        border-radius: 20px;
+        padding: 15px;
+        margin: 8px;
+        width: 90%;
+        max-width: 350px;
+        box-shadow: 0 0 10px deeppink;
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+
+    .show {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        transition: all 0.4s ease;
+    }
+
+    .final {
+        font-size: 26px;
+        color: deeppink;
+        margin-top: 20px;
+        text-shadow: 0 0 10px hotpink;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="content">
+    <h1>Прости меня 💗</h1>
+    <button onclick="start()">Начать</button>
+    <div id="container"></div>
+</div>
+
+<script>
+    // ⭐ звезды
+    const stars = document.getElementById("stars");
+    for (let i = 0; i < 120; i++) {
+        let s = document.createElement("div");
+        s.className = "star";
+        s.style.top = Math.random() * 100 + "%";
+        s.style.left = Math.random() * 100 + "%";
+        stars.appendChild(s);
+    }
+
+    function start() {
+        const container = document.getElementById("container");
+        container.innerHTML = "";
+
+        let i = 1;
+        let lastTime = 0;
+        let delay = 120;
+
+        function animate(time) {
+            if (time - lastTime > delay && i <= 100) {
+                let div = document.createElement("div");
+                div.className = "card";
+                div.innerText = i + ". Извини меня, пожалуйста";
+                container.appendChild(div);
+
+                requestAnimationFrame(() => div.classList.add("show"));
+                div.scrollIntoView({ behavior: "smooth" });
+
+                i++;
+                lastTime = time;
+            }
+
+            if (i <= 100) {
+                requestAnimationFrame(animate);
+            } else {
+                let final = document.createElement("div");
+                final.className = "final";
+                final.innerText = "извини меня за то что я КОЗЕЛ 💔";
+                container.appendChild(final);
+            }
+        }
+
+        requestAnimationFrame(animate);
+    }
+</script>
+
+</body>
+</html>
